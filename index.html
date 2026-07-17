@@ -1,102 +1,60 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SocialJump</title>
+<!-- Onboarding -->
 
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<div id="onboarding" class="screen hidden">
 
-<style>
-*{
-margin:0;
-padding:0;
-box-sizing:border-box;
-font-family:'Poppins',sans-serif;
-}
+    <h1 id="title">Connect With Everyone</h1>
 
-body{
-background:#0f172a;
-color:#fff;
-overflow:hidden;
-}
+    <p id="desc">
+        Meet new people and build your community.
+    </p>
 
-.screen{
-width:100%;
-height:100vh;
-display:flex;
-justify-content:center;
-align-items:center;
-flex-direction:column;
-position:absolute;
-top:0;
-left:0;
-transition:.5s;
-}
+    <button onclick="nextSlide()">Next</button>
 
-.logo{
-font-size:45px;
-font-weight:700;
-color:#00e5ff;
-animation:zoom 2s infinite;
-}
-
-.tagline{
-margin-top:10px;
-font-size:18px;
-opacity:.8;
-}
-
-button{
-padding:14px 35px;
-border:none;
-border-radius:30px;
-background:#00e5ff;
-color:#000;
-font-size:18px;
-font-weight:600;
-cursor:pointer;
-margin-top:30px;
-}
-
-@keyframes zoom{
-0%{transform:scale(.8);}
-50%{transform:scale(1);}
-100%{transform:scale(.8);}
-}
-
-.hidden{
-display:none;
-}
-</style>
-</head>
-
-<body>
-
-<div id="splash" class="screen">
-<h1 class="logo">SocialJump</h1>
-<p class="tagline">Connect • Share • Grow</p>
-</div>
-
-<div id="welcome" class="screen hidden">
-<h1>Welcome to SocialJump</h1>
-<p>Create • Chat • Reels • Friends</p>
-
-<button onclick="startApp()">
-Get Started
-</button>
 </div>
 
 <script>
-setTimeout(()=>{
-document.getElementById("splash").classList.add("hidden");
-document.getElementById("welcome").classList.remove("hidden");
-},3000);
+
+let page=0;
+
+const data=[
+{
+title:"Connect With Everyone",
+desc:"Meet new people and build your community."
+},
+{
+title:"Share Photos & Reels",
+desc:"Upload photos, reels and stories instantly."
+},
+{
+title:"Chat Anytime",
+desc:"Private chat, group chat and voice calling."
+}
+];
 
 function startApp(){
-alert("Onboarding Screen Coming...");
-}
-</script>
 
-</body>
-</html>
+document.getElementById("welcome").classList.add("hidden");
+
+document.getElementById("onboarding").classList.remove("hidden");
+
+}
+
+function nextSlide(){
+
+page++;
+
+if(page<data.length){
+
+document.getElementById("title").innerHTML=data[page].title;
+
+document.getElementById("desc").innerHTML=data[page].desc;
+
+}else{
+
+window.location.href="login.html";
+
+}
+
+}
+
+</script>
